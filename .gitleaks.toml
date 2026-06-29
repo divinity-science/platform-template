@@ -1,0 +1,17 @@
+# Gitleaks configuration
+# Docs: https://github.com/gitleaks/gitleaks
+
+title = "DS gitleaks config"
+
+[allowlist]
+  description = "Global allowlist"
+  regexes = [
+    # Placeholder values used in docs and tests
+    '''REPLACE_ME''',
+    '''YOUR_KEY_HERE''',
+    '''example.com''',
+  ]
+  paths = [
+    '''.gitleaks.toml''',
+    '''CHANGELOG.md''',
+  ]

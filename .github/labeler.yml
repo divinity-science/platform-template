@@ -1,0 +1,24 @@
+# Maps file paths to PR labels.
+# Adjust paths to match this repo's structure.
+
+infra:
+  - "infra/**"
+  - "terraform/**"
+  - "*.tf"
+
+ci:
+  - ".github/workflows/**"
+
+docs:
+  - "docs/**"
+  - "*.md"
+
+agent:
+  - "agent/**"
+  - "harness/**"
+  - "prompts/**"
+
+security:
+  - "security/**"
+  - ".gitleaks.toml"
+  - ".semgrep.yml"

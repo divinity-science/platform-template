@@ -1,0 +1,25 @@
+# Semgrep lite config for PR checks.
+# This runs fast. The nightly workflow runs the full ruleset.
+# Docs: https://semgrep.dev/docs
+
+rules:
+  - id: no-hardcoded-secrets-pattern
+    patterns:
+      - pattern: $KEY = "..."
+    message: "Possible hardcoded secret. Use environment variables or a secrets manager."
+    languages: [python, javascript, typescript, go]
+    severity: ERROR
+    metadata:
+      category: security
+
+  - id: no-eval
+    pattern: eval(...)
+    message: "eval() usage detected. Avoid dynamic code execution."
+    languages: [python, javascript, typescript]
+    severity: WARNING
+
+  - id: no-shell-true
+    pattern: subprocess.run(..., shell=True, ...)
+    message: "shell=True in subprocess is a command injection risk."
+    languages: [python]
+    severity: ERROR

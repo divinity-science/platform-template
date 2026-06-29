@@ -1,0 +1,22 @@
+version: 2
+updates:
+  # Adjust package-ecosystem to match this repo's language
+  # Options: npm, pip, gomod, cargo, maven, bundler, composer, docker, github-actions
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    labels:
+      - chore
+      - dependencies
+
+  # Uncomment and adjust the block below for your language
+  # - package-ecosystem: npm
+  #   directory: /
+  #   schedule:
+  #     interval: weekly
+  #   labels:
+  #     - chore
+  #     - dependencies
+  #   open-pull-requests-limit: 5
